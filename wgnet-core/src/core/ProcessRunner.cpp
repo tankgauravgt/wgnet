@@ -30,26 +30,7 @@ namespace
     /// @return `true` on success.
     bool createPipe (std::array<int, 2>& descriptors) noexcept
     {
-#if defined(__linux__)
         return ::pipe2 (descriptors.data(), O_CLOEXEC) == 0;
-#else
-        if (::pipe (descriptors.data()) != 0)
-            return false;
-
-        for (const int descriptor : descriptors)
-        {
-            const auto flags = ::fcntl (descriptor, F_GETFD, 0);
-
-            if (flags < 0 || ::fcntl (descriptor, F_SETFD, flags | FD_CLOEXEC) != 0)
-            {
-                ::close (descriptors[0]);
-                ::close (descriptors[1]);
-                return false;
-            }
-        }
-
-        return true;
-#endif
     }
 } // namespace
 

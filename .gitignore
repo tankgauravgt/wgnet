@@ -2,4 +2,5 @@ build/
 doxygen-output/
 .DS_Store
 *.log
+credentials.yaml
 credentials.json

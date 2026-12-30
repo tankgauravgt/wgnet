@@ -1,8 +1,7 @@
 # WGNet (maintained C++ implementation)
 
 Source-only C++20 implementation of the WGNet node agent, management CLI, relay and their
-shared library. Deployment/container files from the earlier test harness were removed; this tree
-is meant to be built and packaged however you prefer.
+shared library.
 
 | Sub-project | Binary | Purpose | Documentation |
 | --- | --- | --- | --- |
@@ -11,15 +10,35 @@ is meant to be built and packaged however you prefer.
 | `wgnet-cli` | `wgnet-cli` | Management CLI for users, tenants, enrollment keys, nodes, policies and local agent status | [`wgnet-cli/README.md`](wgnet-cli/README.md) |
 | `wgnet-relay` | `wgnet-relay` | Relay service: WGNP UDP forwarding, STUN, TLS WebSocket fallback, health endpoint | [`wgnet-relay/README.md`](wgnet-relay/README.md) |
 
+## Platform
+
+**Linux only** (x86_64 and aarch64). The build configuration rejects every other platform;
+macOS and Windows are not supported. `wgnetd` additionally requires a Linux kernel with
+WireGuard support and the `iproute2`, `wireguard-tools` and `nftables` tools, and must run as
+root (or with `CAP_NET_ADMIN`).
+
 ## Build
 
-Requirements: C++20 compiler (GCC 13+ or Clang 16+), CMake 3.22+, Boost 1.83
-(`json`, `url`, `system`, `program_options`), OpenSSL 3, pthreads.
+Requirements:
+
+- Linux with a C++20 compiler (GCC 13+ or Clang 16+) and CMake 3.22+.
+- Boost 1.83+ with the `json`, `url`, `system` and `program_options` libraries.
+- OpenSSL 3 development headers and pthreads.
+
+On Ubuntu 24.04 (which ships Boost 1.83):
 
 ```sh
+sudo apt-get install -y build-essential cmake libssl-dev \
+  libboost-json1.83-dev libboost-url1.83-dev \
+  libboost-program-options1.83-dev libboost-system1.83-dev
+
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j"$(nproc)"
 ```
+
+Newer Boost releases work as well; the minimum accepted version is 1.83. On distributions with an
+older system Boost, install Boost 1.83+ separately and pass its prefix with
+`-DCMAKE_PREFIX_PATH=/path/to/boost`.
 
 Binaries are written to `build/bin/`:
 
@@ -31,29 +50,6 @@ build/bin/wgnet-relay
 
 `wgnet-agent`, `wgnet-cli` and `wgnet-relay` all link the shared `wgnet-core` library; only
 common protocol/network code lives there.
-
-## Platform support
-
-| Component | Linux | macOS |
-| --- | --- | --- |
-| `wgnet-core` | builds | builds |
-| `wgnet-relay` | builds and runs | builds and runs |
-| `wgnet-cli` | builds and runs | builds and runs |
-| `wgnetd` (agent) | builds and runs (kernel WireGuard + nftables) | builds; runtime backend is Linux-only and exits with a clear error |
-
-The shared code is portable POSIX + Boost.Asio/Beast/OpenSSL. The one Linux-specific syscall that
-used to block macOS builds (`pipe2`) is now wrapped by a portable pipe helper. On macOS the agent
-daemon still needs a native data-plane backend (userspace WireGuard via `wireguard-go`/`utun` and
-`pf` for ingress policy); until then it is Linux-only at runtime.
-
-macOS build prerequisites: Xcode Command Line Tools plus `cmake`, `boost` and `openssl@3`
-(see `../dependencies.txt`). `openssl@3` is keg-only, so point CMake at it:
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH="$(brew --prefix);$(brew --prefix openssl@3)" \
-  -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
-```
 
 ## Documentation
 

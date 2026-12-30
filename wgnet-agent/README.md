@@ -34,15 +34,6 @@ plane, rejected enrollment key) log an error and exit with code 1.
 - `wireguard-tools`, `iproute2`, `nftables` in `PATH` (`wg` must be able to read its config file).
 - A reachable WGNet control plane and the enrollment key from `wgnet-cli key create`.
 
-### Platform support
-
-`wgnetd` builds on macOS (the portable pipe helper in `wgnet-core` removes the Linux-only
-`pipe2` dependency), but its data-plane backend is Linux-only: kernel WireGuard and nftables are
-programmed through `ip`, `wg` and `nft`. On macOS the daemon exits with
-`kernel WireGuard backend is only available on Linux`. A native macOS agent needs a userspace
-WireGuard backend (`wireguard-go` + `utun`) and a `pf` firewall adapter, which are not implemented
-yet. The relay and CLI are fully usable on macOS.
-
 ## agent.yaml
 
 ```yaml

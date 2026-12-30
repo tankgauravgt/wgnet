@@ -51,9 +51,6 @@ std::string KernelWireGuard::renderConfiguration (std::string_view privateKey, c
 
 void KernelWireGuard::apply (std::string_view overlayIp, std::string_view privateKey, const std::vector<WgPeer>& peers)
 {
-#if !defined(__linux__)
-    throw std::runtime_error ("kernel WireGuard backend is only available on Linux");
-#else
     if (! runner.run ({ "ip", "link", "show", interfaceName }).succeeded())
         (void) runChecked ({ "ip", "link", "add", "dev", interfaceName, "type", "wireguard" }, "ip link add");
 
@@ -76,14 +73,10 @@ void KernelWireGuard::apply (std::string_view overlayIp, std::string_view privat
 
     ::chmod (configurationPath.c_str(), S_IRUSR | S_IWUSR);
     (void) runChecked ({ "wg", "setconf", interfaceName, configurationPath.string() }, "wg setconf");
-#endif
 }
 
 boost::container::flat_map<std::string, WgStat> KernelWireGuard::stats() const
 {
-#if !defined(__linux__)
-    return { };
-#else
     boost::container::flat_map<std::string, WgStat> statistics;
     const auto result = runner.run ({ "wg", "show", interfaceName, "dump" });
 
@@ -127,7 +120,6 @@ boost::container::flat_map<std::string, WgStat> KernelWireGuard::stats() const
     }
 
     return statistics;
-#endif
 }
 
 } // namespace wgnet::agent

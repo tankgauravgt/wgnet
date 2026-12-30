@@ -15,16 +15,12 @@ NftablesFirewall::NftablesFirewall (std::string interfaceNameToUse)
 
 void NftablesFirewall::apply (const std::vector<IngressRule>& rules, std::string_view defaultAction)
 {
-#if !defined(__linux__)
-    throw std::runtime_error ("nftables backend is only available on Linux");
-#else
     (void) runner.run ({ "nft", "delete", "table", "inet", "wgnet" });
     const auto script = NftablesScriptBuilder (interfaceName).withRules (rules).withDefaultAction (defaultAction).build();
     const auto result = runner.run ({ "nft", "-f", "-" }, script);
 
     if (! result.succeeded())
         throw std::runtime_error ("nft apply: " + result.failureText());
-#endif
 }
 
 } // namespace wgnet::agent
