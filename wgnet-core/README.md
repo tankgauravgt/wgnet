@@ -1,6 +1,6 @@
 # wgnet-core
 
-Shared C++20 library used by `wgnetd` (agent), `wgnet-cli` and `wgnet-relay`. It contains only
+Shared C++20 library used by `wgnet-agent` (agent), `wgnet-cli` and `wgnet-relay`. It contains only
 code that is genuinely common to those binaries; agent/CLI/relay-specific classes stay in their
 own sub-projects.
 

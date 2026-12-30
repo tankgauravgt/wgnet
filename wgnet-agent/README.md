@@ -1,4 +1,4 @@
-# wgnet-agent (`wgnetd`)
+# wgnet-agent (`wgnet-agent`)
 
 Linux node agent daemon. It enrolls the node with the control plane, keeps a configuration
 stream open, programs kernel WireGuard for private peers, runs the userspace shim for public/NAT
@@ -9,20 +9,20 @@ policy with nftables.
 
 ```sh
 cmake -S .. -B ../build -DCMAKE_BUILD_TYPE=Release
-cmake --build ../build --target wgnetd -j"$(nproc)"
+cmake --build ../build --target wgnet-agent -j"$(nproc)"
 ```
 
-Output: `../build/bin/wgnetd`. Requires `wgnet-core` (built automatically), Boost 1.83
+Output: `../build/bin/wgnet-agent`. Requires `wgnet-core` (built automatically), Boost 1.83
 (`json`, `url`, `system`), OpenSSL 3.
 
 ## Run
 
 ```sh
 # config path explicitly
-wgnetd --config /etc/wgnet/agent.yaml
+wgnet-agent --config /etc/wgnet/agent.yaml
 
 # or via environment variable
-WGNET_AGENT_CONFIG=/etc/wgnet/agent.yaml wgnetd
+WGNET_AGENT_CONFIG=/etc/wgnet/agent.yaml wgnet-agent
 ```
 
 `SIGTERM`/`SIGINT` stop the stream and listeners cleanly. Startup failures (unreachable control

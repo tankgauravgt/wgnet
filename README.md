@@ -3,17 +3,17 @@
 Source-only C++20 implementation of the WGNet node agent, management CLI, relay and their
 shared library.
 
-| Sub-project | Binary | Purpose | Documentation |
-| --- | --- | --- | --- |
-| `wgnet-core` | `libwgnet-core.a` | Shared primitives: UUIDv7, WGNP frame codec, STUN, crypto/base64, logger, endpoint helpers, process runner, Boost.Beast HTTP and WebSocket clients | [`wgnet-core/README.md`](wgnet-core/README.md) |
-| `wgnet-agent` | `wgnetd` | Node agent daemon: enrollment, config stream, kernel WireGuard fast path, shim and relay fallback, nftables policy, local status API | [`wgnet-agent/README.md`](wgnet-agent/README.md) |
-| `wgnet-cli` | `wgnet-cli` | Management CLI for users, tenants, enrollment keys, nodes, policies and local agent status | [`wgnet-cli/README.md`](wgnet-cli/README.md) |
-| `wgnet-relay` | `wgnet-relay` | Relay service: WGNP UDP forwarding, STUN, TLS WebSocket fallback, health endpoint | [`wgnet-relay/README.md`](wgnet-relay/README.md) |
+| Sub-project | Binary | Documentation |
+| --- | --- | --- |
+| `wgnet-core` | `libwgnet-core.a` | [`wgnet-core/README.md`](wgnet-core/README.md) |
+| `wgnet-agent` | `wgnet-agent` | [`wgnet-agent/README.md`](wgnet-agent/README.md) |
+| `wgnet-cli` | `wgnet-cli` | [`wgnet-cli/README.md`](wgnet-cli/README.md) |
+| `wgnet-relay` | `wgnet-relay` | [`wgnet-relay/README.md`](wgnet-relay/README.md) |
 
 ## Platform
 
 **Linux only** (x86_64 and aarch64). The build configuration rejects every other platform;
-macOS and Windows are not supported. `wgnetd` additionally requires a Linux kernel with
+macOS and Windows are not supported. `wgnet-agent` additionally requires a Linux kernel with
 WireGuard support and the `iproute2`, `wireguard-tools` and `nftables` tools, and must run as
 root (or with `CAP_NET_ADMIN`).
 
@@ -43,7 +43,7 @@ older system Boost, install Boost 1.83+ separately and pass its prefix with
 Binaries are written to `build/bin/`:
 
 ```text
-build/bin/wgnetd
+build/bin/wgnet-agent
 build/bin/wgnet-cli
 build/bin/wgnet-relay
 ```

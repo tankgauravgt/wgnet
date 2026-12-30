@@ -1,7 +1,7 @@
 # wgnet-cli
 
-Management CLI for the WGNet control plane and for inspecting a locally running `wgnetd`.
-It does not run the agent itself — the daemon is the separate `wgnetd` binary.
+Management CLI for the WGNet control plane and for inspecting a locally running `wgnet-agent`.
+It does not run the agent itself — the daemon is the separate `wgnet-agent` binary.
 
 ## Build
 
@@ -34,7 +34,7 @@ wgnet-cli [--server URL] [--json] <command> [options]
 | `node revoke ID` / `node delete ID` | Revoke, then delete a node (delete requires prior revoke) |
 | `policy get` / `policy apply FILE` | Show or replace the tenant ingress policy (YAML/JSON) |
 | `relay list` | List the relay directory known to the control plane |
-| `join --key K --region R --name N --tags a,b [--insecure] [--agent-config PATH]` | Write an `agent.yaml` for `wgnetd` |
+| `join --key K --region R --name N --tags a,b [--insecure] [--agent-config PATH]` | Write an `agent.yaml` for `wgnet-agent` |
 | `status` / `peers` | Query the local agent's loopback API (`127.0.0.1:51823`, override with `WGNET_LOCAL_API_URL`) |
 
 ## Example
@@ -44,9 +44,9 @@ wgnet-cli --server https://control.example.com login --email admin@example.com -
 wgnet-cli network create demo
 wgnet-cli key create --expires-hours 24 > /tmp/enroll.key
 wgnet-cli join --key "$(cat /tmp/enroll.key)" --region local --name node1 --tags test
-# copy agent.yaml to the node and run: wgnetd --config /etc/wgnet/agent.yaml
+# copy agent.yaml to the node and run: wgnet-agent --config /etc/wgnet/agent.yaml
 wgnet-cli node list
-wgnet-cli status          # only works on a host where wgnetd is running
+wgnet-cli status          # only works on a host where wgnet-agent is running
 ```
 
 The session file (`~/.wgnet/config.yaml`) stores the server URL, bearer token and selected

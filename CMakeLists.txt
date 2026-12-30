@@ -20,7 +20,7 @@ find_package(Threads REQUIRED)
 # Shared library used by the agent daemon, the CLI and the relay.
 add_subdirectory(wgnet-core)
 
-# Node agent daemon (`wgnetd`).
+# Node agent daemon (`wgnet-agent`).
 add_subdirectory(wgnet-agent)
 
 # Management CLI (`wgnet-cli`).

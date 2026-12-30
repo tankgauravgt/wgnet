@@ -7,7 +7,7 @@
 #include "wgnet/agent/AgentRuntime.hpp"
 
 /// @file main.cpp
-/// @brief Entry point of the `wgnetd` node agent daemon.
+/// @brief Entry point of the `wgnet-agent` node agent daemon.
 
 /**
  * @brief Parses `--config PATH` and runs the agent runtime.
@@ -34,7 +34,7 @@ int main (int argc, char** argv)
         }
         else
         {
-            std::cerr << "Usage: wgnetd [--config PATH]\n";
+            std::cerr << "Usage: wgnet-agent [--config PATH]\n";
             return 1;
         }
     }
