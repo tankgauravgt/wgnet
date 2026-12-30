@@ -1,0 +1,5 @@
+build/
+doxygen-output/
+.DS_Store
+*.log
+credentials.json
